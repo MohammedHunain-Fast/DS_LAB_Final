@@ -11,59 +11,6 @@ void addEdge(int u, int v) {
 }
 
 
-
-void BFS(int u) {
-	bool visited[V] = {false};
-	queue<int> q;
-	visited[u] = true;
-	q.push(u);
-	
-	while(!q.empty()) {
-		int u = q.front();
-		q.pop();
-		cout << u << " ";
-		
-		for(int v = 0; v < V; v++) {
-			if(adj[u][v] == 1 && !visited[v]) {
-				visited[v] = true;
-				q.push(v);
-			}
-		}
-	}
-	
-}
-
-
-
-
-void DFShelper(int u, bool visited[]) {
-	cout << u << " ";
-	visited[u] = true;
-	for(int v = 0; v < V; v++) {
-		if(adj[u][v] == 1 && !visited[v]) {
-			DFShelper(v, visited);
-		}
-	}
-}
-
-void DFS() {
-	int u = 0;
-	bool visited[V] = {false};
-	DFShelper(u, visited); 
-}
-
-bool hasCycle(int u, bool visited[], int parent) {
-	visited[u] = true;
-	for(int v = 0; v < V; v++) {
-		if(adj[u][v] == 1) {
-			if(!visited[v]) {
-				if(hasCycle(v, visited, u)) return true;
-			}
-			else if(v != parent) return true;
-		}
-	}
-	return false;
-}
 void topoSort() {
 	int indegree[V] = {0};
 	for(int u = 0; u < V; u++) {
